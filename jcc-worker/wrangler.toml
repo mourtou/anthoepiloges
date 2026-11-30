@@ -1,0 +1,9 @@
+# Optional: deploy from the command line with `npx wrangler deploy`
+# (then add the secrets with `npx wrangler secret put JCC_USER` and `... JCC_PASS`).
+name = "antho-jcc"
+main = "worker.js"
+compatibility_date = "2026-11-01"
+
+[vars]
+SITE = "https://mourtou.github.io/anthoepiloges/"
+JCC_LIVE = "0"

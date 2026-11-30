@@ -51,3 +51,23 @@
 .as-empty{display:flex;flex-direction:column;gap:12px;align-items:flex-start}
 /* Server-only bits that are not used in this version */
 .storefront-sticky-add-to-cart,.woocommerce-ordering,.woocommerce-result-count{display:none!important}
+/* Card payments (JCC): shown only when static/pay.json has an address (html.pay-on) */
+.antho-if-pay{display:none!important}
+html.pay-on .antho-if-pay{display:revert!important}
+html.pay-on .antho-if-nopay{display:none!important}
+.as-payopts{display:flex;flex-direction:column;gap:10px}
+.as-payopt{position:relative;cursor:pointer}
+.as-payopt input{position:absolute;opacity:0;inset:0}
+.as-payopt>span{display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:center;padding:14px 16px;border:1px solid var(--a-line,#E6E0DA);border-radius:14px;background:#fff;color:var(--a-ink,#23372D)}
+.as-payopt small{grid-column:1/-1;color:var(--a-text,#5E6B64);font-size:.88em;line-height:1.35}
+.as-payopt input:checked+span{border-color:var(--a-accent,#B4466A);box-shadow:0 0 0 1px var(--a-accent,#B4466A) inset;background:#FDF5F8}
+.as-payopt input:focus-visible+span{outline:2px solid var(--a-accent,#B4466A);outline-offset:2px}
+.as-sum{display:grid;grid-template-columns:1fr auto;gap:6px 12px;border:1px solid var(--a-line,#E6E0DA);border-radius:14px;padding:14px 16px;background:#FAF7F5}
+.as-sum strong{font-size:1.1em;color:var(--a-ink,#23372D);border-top:1px solid var(--a-line,#E6E0DA);padding-top:8px}
+.as-sum[hidden],.as-email[hidden]{display:none}
+.antho .as-paybtn,.as-paybtn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--a-accent,#B4466A)!important;color:#fff!important;border:0!important;border-radius:999px;padding:15px 24px;font:inherit;font-weight:700;width:100%;cursor:pointer}
+.as-paybtn:hover{filter:brightness(.93)}
+.as-paybtn[disabled]{opacity:.7;cursor:wait}
+.as-paybtn svg{width:20px;height:20px}
+.as-done.as-fail{background:#FDF1F1;border-color:#F0C9C9;margin-bottom:24px}
+.as-done.as-wait{background:#FAF7F5;border-color:var(--a-line,#E6E0DA)}

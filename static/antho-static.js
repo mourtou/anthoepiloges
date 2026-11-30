@@ -1,4 +1,6 @@
-/* Ανθοεπιλογές static shop: cart in the browser, orders sent to WhatsApp. */
+/* Ανθοεπιλογές static shop: cart in the browser, orders sent to WhatsApp.
+   Card payments (JCC) go through a small Cloudflare Worker; they are switched on by
+   putting its address in static/pay.json ({"api": "https://..."}). Empty = WhatsApp only. */
 (function () {
   'use strict';
 
@@ -6,6 +8,8 @@
   var ROOT = script.getAttribute('src').replace(/static\/antho-static\.js.*$/, '');
   var KEY = 'antho_cart_v1';
   var DATA = null;
+  var PAY = { api: '' };
+  var PENDING = 'antho_pay_pending';
 
   var store = {
     get: function () { try { return JSON.parse(window.localStorage.getItem(KEY) || '[]'); } catch (e) { return memory; } },
@@ -170,10 +174,15 @@
       + '<p class="as-field"><label for="as-city">Περιοχή / Πόλη *</label><input id="as-city" name="city"></p></div>'
       + '<p class="as-field"><label for="as-card">Μήνυμα για την κάρτα ευχών</label><textarea id="as-card" name="card" rows="3" maxlength="300" placeholder="π.χ. Χρόνια σου πολλά! Με αγάπη, Μαρία"></textarea></p>'
       + '<p class="as-field"><label for="as-notes">Σημειώσεις</label><textarea id="as-notes" name="notes" rows="2" placeholder="π.χ. κουδούνι, όροφος"></textarea></p>'
-      + '<p class="as-terms"><label><input type="checkbox" name="terms" required> Έχω διαβάσει τους <a href="' + ROOT + 'oroi-xrisis/" target="_blank">όρους χρήσης</a>.</label></p>'
-      + '<p class="as-note">Το κόστος παράδοσης και τον τρόπο πληρωμής θα σας τα επιβεβαιώσουμε στο WhatsApp.</p>'
+      + (PAY.api ? '<h2>Πληρωμή</h2><div class="as-payopts">'
+        + '<label class="as-payopt"><input type="radio" name="pay" value="card" checked><span><strong>Πληρωμή τώρα με κάρτα</strong>' + cardLogos() + '<small>Στην ασφαλή σελίδα της JCC. Εμείς δεν βλέπουμε ούτε κρατάμε τα στοιχεία της κάρτας.</small></span></label>'
+        + '<label class="as-payopt"><input type="radio" name="pay" value="wa"><span><strong>Αποστολή στο WhatsApp</strong><small>Σας απαντάμε για επιβεβαίωση και πληρώνετε όπως συμφωνήσουμε.</small></span></label></div>'
+        + '<p class="as-field as-email"><label for="as-email">Email για την απόδειξη (προαιρετικό)</label><input id="as-email" name="email" type="email" autocomplete="email"></p>'
+        + '<div class="as-sum"></div>' : '')
+      + '<p class="as-terms"><label><input type="checkbox" name="terms" required> Έχω διαβάσει τους <a href="' + ROOT + 'oroi-xrisis/" target="_blank">όρους χρήσης</a>' + (PAY.api ? ' και την <a href="' + ROOT + 'refund_returns/" target="_blank">πολιτική επιστροφών</a>' : '') + '.</label></p>'
+      + '<p class="as-note"></p>'
       + '<p class="as-error" role="alert" hidden></p>'
-      + '<button type="submit" class="as-wa">' + waIcon + 'Αποστολή παραγγελίας στο WhatsApp</button></form>';
+      + '<button type="submit" class="as-wa"></button></form>';
     root.innerHTML = h;
 
     root.querySelectorAll('.as-qty button, .as-remove').forEach(function (b) {
@@ -186,7 +195,24 @@
     var form = root.querySelector('.as-form');
     var rec = root.querySelector('.as-recipient');
     function pickup() { return form.method.value === METHODS[3]; }
-    function toggle() { rec.querySelectorAll('#as-addr, #as-city').forEach(function (i) { i.closest('p').hidden = pickup(); }); }
+    function card() { return Boolean(PAY.api && form.pay && form.pay.value === 'card'); }
+    function fee() { return (DATA.ship && DATA.ship[form.method.value]) || 0; }
+    var btn = form.querySelector('button[type=submit]');
+    function toggle() {
+      rec.querySelectorAll('#as-addr, #as-city').forEach(function (i) { i.closest('p').hidden = pickup(); });
+      var c = card();
+      if (form.email) { form.email.closest('p').hidden = !c; }
+      var sum = form.querySelector('.as-sum');
+      if (sum) {
+        sum.hidden = !c;
+        sum.innerHTML = '<span>Προϊόντα</span><span>' + money(cartTotal()) + '</span><span>' + esc(form.method.value) + '</span><span>' + money(fee()) + '</span><strong>Σύνολο</strong><strong>' + money(cartTotal() + fee()) + '</strong>';
+      }
+      form.querySelector('.as-note').textContent = c
+        ? 'Πατώντας το κουμπί θα μεταφερθείτε στην ασφαλή σελίδα πληρωμής της JCC.'
+        : 'Το κόστος παράδοσης και τον τρόπο πληρωμής θα σας τα επιβεβαιώσουμε στο WhatsApp.';
+      btn.className = c ? 'as-paybtn' : 'as-wa';
+      btn.innerHTML = c ? lockIcon + 'Πληρωμή με κάρτα · ' + money(cartTotal() + fee()) : waIcon + 'Αποστολή παραγγελίας στο WhatsApp';
+    }
     form.addEventListener('change', toggle); toggle();
     form.addEventListener('submit', function (e) {
       e.preventDefault();
@@ -204,9 +230,14 @@
       box.hidden = true;
       var d = new Date();
       var ref = 'W' + String(d.getDate()).padStart(2, '0') + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getHours()).padStart(2, '0') + String(d.getMinutes()).padStart(2, '0');
-      var L = ['*Νέα παραγγελία ' + ref + '* από την ιστοσελίδα', ''];
+      var paying = card();
+      var L = [];
       store.get().forEach(function (it) { L.push('• ' + it.qty + ' × ' + itemText(it) + ' — ' + money(linePrice(it) * it.qty).replace(' ', ' ')); });
-      L.push('', '*Σύνολο προϊόντων: ' + money(cartTotal()).replace(' ', ' ') + '*', '');
+      if (paying) {
+        L.push('', f.method.value + ': ' + money(fee()).replace(' ', ' '), '*Σύνολο: ' + money(cartTotal() + fee()).replace(' ', ' ') + '*', '');
+      } else {
+        L.push('', '*Σύνολο προϊόντων: ' + money(cartTotal()).replace(' ', ' ') + '*', '');
+      }
       L.push('*Πελάτης:* ' + v('name') + ', ' + v('phone'));
       L.push('*Τρόπος:* ' + f.method.value);
       L.push('*Ημερομηνία:* ' + greekDate(v('date')));
@@ -215,6 +246,8 @@
       if (!pickup()) { L.push('*Διεύθυνση:* ' + v('addr') + ', ' + v('city')); }
       if (v('card')) { L.push('*Κάρτα ευχών:* ' + v('card')); }
       if (v('notes')) { L.push('*Σημειώσεις:* ' + v('notes')); }
+      if (paying) { payByCard(f, L, btn, box); return; }
+      L.unshift('*Νέα παραγγελία ' + ref + '* από την ιστοσελίδα', '');
       var link = 'https://wa.me/' + DATA.wa + '?text=' + encodeURIComponent(L.join('\n'));
       store.set([]); refresh();
       root.innerHTML = '<div class="as-done"><h1>Τελευταίο βήμα</h1><p>Η παραγγελία σας ' + ref + ' είναι έτοιμη. Πατήστε το κουμπί, και μετά <strong>«Αποστολή»</strong> στο WhatsApp. Θα σας απαντήσουμε για επιβεβαίωση και πληρωμή.</p>'
@@ -224,6 +257,67 @@
       window.location.href = link;
     });
   }
+
+  /* Card payment: the Worker prices the cart itself and returns JCC's payment page. */
+  function payByCard(f, L, btn, box) {
+    btn.disabled = true;
+    btn.innerHTML = lockIcon + 'Μεταφορά στη σελίδα πληρωμής…';
+    var items = store.get().map(function (it) { return { sku: it.sku, size: it.size || '', opts: it.opts || {}, qty: it.qty }; });
+    fetch(PAY.api + '/pay', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ items: items, method: f.method.value, email: (f.email.value || '').trim() }) })
+      .then(function (r) { return r.json(); })
+      .then(function (r) {
+        if (!r.formUrl) { throw new Error(r.error || 'Η πληρωμή δεν ξεκίνησε.'); }
+        try { window.localStorage.setItem(PENDING, JSON.stringify({ o: r.orderNumber, amount: r.amount, lines: L, ts: Date.now() })); } catch (e) {}
+        window.location.href = r.formUrl;
+      })
+      .catch(function (e) {
+        btn.disabled = false;
+        f.dispatchEvent(new Event('change'));
+        box.hidden = false;
+        box.innerHTML = esc(e.message || 'Η πληρωμή δεν ξεκίνησε.') + '<br>Δοκιμάστε ξανά ή επιλέξτε «Αποστολή στο WhatsApp».';
+      });
+  }
+
+  /* Back from JCC: ask the Worker whether the order was really paid. */
+  function payReturn(root, o) {
+    root.innerHTML = '<div class="as-done as-wait"><h1>Ελέγχουμε την πληρωμή…</h1><p>Ένα λεπτό, παρακαλώ.</p></div>';
+    var pend = null;
+    try { pend = JSON.parse(window.localStorage.getItem(PENDING) || 'null'); } catch (e) {}
+    var mine = Boolean(pend && pend.o === o);
+    function waLink(extra) {
+      var L = (mine ? pend.lines.slice() : []);
+      L.unshift('*Νέα παραγγελία ' + o + '* από την ιστοσελίδα', '');
+      L.push('', extra);
+      return 'https://wa.me/' + DATA.wa + '?text=' + encodeURIComponent(L.join('\n'));
+    }
+    fetch(PAY.api + '/status?o=' + encodeURIComponent(o))
+      .then(function (r) { return r.json(); })
+      .then(function (s) {
+        if (s.error) { throw new Error(s.error); }
+        if (s.paid) {
+          var link = waLink('*✅ ΠΛΗΡΩΜΕΝΗ με κάρτα: ' + money(s.amount / 100).replace(' ', ' ') + '* (JCC ' + o + ')');
+          if (mine) { store.set([]); refresh(); try { window.localStorage.removeItem(PENDING); } catch (e) {} }
+          root.innerHTML = '<div class="as-done"><h1>Η πληρωμή ολοκληρώθηκε ✔</h1>'
+            + '<p>Ευχαριστούμε! Η παραγγελία σας <strong>' + esc(o) + '</strong> πληρώθηκε (' + money(s.amount / 100) + '). Πατήστε το κουμπί και μετά <strong>«Αποστολή»</strong> στο WhatsApp, για να τη λάβουμε αμέσως και να την ετοιμάσουμε.</p>'
+            + '<a class="as-wa" href="' + link + '" target="_blank" rel="noopener">' + waIcon + 'Άνοιγμα WhatsApp</a>'
+            + '<p class="as-note">Δεν έχετε WhatsApp; Καλέστε μας στο 96 456865 και πείτε μας τον αριθμό παραγγελίας.</p></div>';
+          if (mine) { setTimeout(function () { window.location.href = link; }, 900); }
+          return;
+        }
+        root.innerHTML = '<div class="as-done as-fail"><h1>Η πληρωμή δεν ολοκληρώθηκε</h1><p>Η κάρτα σας δεν χρεώθηκε' + (s.message ? ' (' + esc(s.message) + ')' : '') + '. Το καλάθι σας είναι όπως το αφήσατε: δοκιμάστε ξανά ή επιλέξτε «Αποστολή στο WhatsApp».</p></div><div class="as-again"></div>';
+        cartPage(root.querySelector('.as-again'));
+      })
+      .catch(function () {
+        root.innerHTML = '<div class="as-done as-fail"><h1>Δεν μπορέσαμε να ελέγξουμε την πληρωμή</h1><p>Αν η κάρτα σας χρεώθηκε, η παραγγελία ισχύει. Στείλτε μας την παραγγελία στο WhatsApp ή καλέστε μας στο 96 456865 με τον αριθμό <strong>' + esc(o) + '</strong>.</p>'
+          + '<a class="as-wa" href="' + waLink('*Έλεγχος πληρωμής με κάρτα: JCC ' + o + '*') + '" target="_blank" rel="noopener">' + waIcon + 'Αποστολή στο WhatsApp</a></div>';
+      });
+  }
+
+  function cardLogos() {
+    var b = ROOT + 'wp-content/plugins/woocommerce/assets/images/icons/credit-cards/';
+    return '<span class="antho-cards"><img src="' + b + 'visa.svg" alt="Visa" width="40" height="26"><img src="' + b + 'mastercard.svg" alt="Mastercard" width="40" height="26"></span>';
+  }
+  var lockIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5zm-3 8V7a3 3 0 1 1 6 0v3H9z"/></svg>';
 
   var waIcon = '<svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3.2A12.7 12.7 0 0 0 5.1 22.4L3.3 28.8l6.6-1.7A12.7 12.7 0 1 0 16 3.2zm0 23.2c-2 0-3.9-.5-5.6-1.5l-.4-.2-3.9 1 1-3.8-.3-.4A10.5 10.5 0 1 1 16 26.4zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.3 1.4 3.5c.2.2 2.4 3.6 5.8 5.1 2.8 1.1 3.4.9 4 .8.6-.1 1.9-.8 2.2-1.5.3-.8.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg>';
 
@@ -296,12 +390,16 @@
   }
 
   memory = (function () { try { return JSON.parse(window.localStorage.getItem(KEY) || '[]'); } catch (e) { return []; } })();
-  fetch(ROOT + 'static/products.json').then(function (r) { return r.json(); }).then(function (d) {
-    DATA = d;
+  var payCfg = fetch(ROOT + 'static/pay.json', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; });
+  Promise.all([fetch(ROOT + 'static/products.json').then(function (r) { return r.json(); }), payCfg]).then(function (res) {
+    DATA = res[0];
+    PAY.api = String((res[1] && res[1].api) || '').replace(/\/+$/, '');
+    if (PAY.api) { document.documentElement.classList.add('pay-on'); }
     seasonOrder();
     refresh();
     document.querySelectorAll('.as-buy[data-sku]').forEach(buyBox);
     var c = document.getElementById('as-cart');
-    if (c) { cartPage(c); }
+    var o = new URLSearchParams(window.location.search).get('jcc');
+    if (c && o && PAY.api) { payReturn(c, o); } else if (c) { cartPage(c); }
   });
 })();

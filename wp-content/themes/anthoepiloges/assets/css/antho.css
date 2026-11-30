@@ -345,3 +345,15 @@ body.antho{background:var(--a-bg);color:var(--a-text);font-family:var(--a-sans);
 .antho-wa-alt{font-size:.9em;color:var(--a-text)}
 .antho #place_order{background:#1FA855;border-color:#1FA855;color:#fff}
 .antho #place_order:hover{background:#178a45;border-color:#178a45}
+
+/* Card payments (JCC): logos, checkout button colour per option */
+.antho-cards{display:inline-flex;gap:6px;align-items:center;vertical-align:middle}
+.antho-cards img{width:40px;height:26px;display:block;border-radius:4px;box-shadow:0 0 0 1px rgba(0,0,0,.08);background:#fff}
+.antho-cards-pay{float:right;margin-left:8px}
+.antho-paywith{display:inline-flex;align-items:center;gap:8px}
+.antho #payment:has(#payment_method_antho_whatsapp:checked) #place_order,.antho #payment:not(:has(input[name="payment_method"]:checked)) #place_order{background:#1FA855;border-color:#1FA855}
+.antho #place_order{background:var(--a-accent);border-color:var(--a-accent)}
+.antho #place_order:hover{filter:brightness(.92)}
+.antho-pay-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.antho-pay-failed{background:#FDF1F1;border-color:#F0C9C9}
+.antho-pay-failed~.woocommerce-thankyou-order-failed,.antho-pay-failed~.woocommerce-thankyou-order-failed-actions{display:none}
