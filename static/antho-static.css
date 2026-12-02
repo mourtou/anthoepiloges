@@ -151,3 +151,13 @@ body.antho{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 .antho .antho-wa-float,.antho a[class*="wa-float"]{box-shadow:0 10px 26px rgba(31,168,85,.35)!important}
 
 @media (prefers-reduced-motion:reduce){.antho .antho-hero>img,.antho .antho-hero-box{animation:none}}
+/* Photos: same cream backdrop as the edited product photos */
+.antho ul.products li.product img,.antho .woocommerce-product-gallery,.antho .antho-arch,.antho .as-card img,.antho .am-card img{background:#F7F1EC}
+/* Even product card rows */
+.antho ul.products{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-left:0!important;margin-right:0!important}
+.antho ul.products::before,.antho ul.products::after{display:none!important}
+.antho ul.products li.product{width:auto!important;margin:0!important;float:none!important;display:flex;flex-direction:column;align-items:center}
+.antho ul.products li.product>a:first-child{width:100%}
+.antho ul.products li.product .button{margin-top:auto!important}
+.antho .related ul.products{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:767px){.antho ul.products,.antho .related ul.products{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
