@@ -71,3 +71,83 @@ html.pay-on .antho-if-nopay{display:none!important}
 .as-paybtn svg{width:20px;height:20px}
 .as-done.as-fail{background:#FDF1F1;border-color:#F0C9C9;margin-bottom:24px}
 .as-done.as-wait{background:#FAF7F5;border-color:var(--a-line,#E6E0DA)}
+
+/* ===== Design polish v3 ===== */
+:root{--p-r:18px;--p-sh:0 1px 2px rgba(35,55,45,.06),0 8px 24px rgba(35,55,45,.07);--p-sh2:0 2px 4px rgba(35,55,45,.08),0 18px 40px rgba(35,55,45,.12)}
+html{scroll-behavior:smooth}
+body.antho{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+::selection{background:#F4D9E3}
+
+/* Header: lighter, sticky, frosted */
+.antho .site-header{position:sticky!important;top:0;z-index:60;border-bottom:1px solid rgba(35,55,45,.08)!important;background:rgba(255,255,255,.92);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);box-shadow:0 4px 18px rgba(35,55,45,.05)}
+.antho .antho-logo img{transition:transform .3s}
+.antho .antho-logo:hover img{transform:scale(1.03)}
+.antho .antho-cart{border-radius:999px!important;padding-left:18px!important;padding-right:14px!important;box-shadow:0 6px 16px rgba(180,70,106,.25);transition:transform .2s,box-shadow .2s}
+.antho .antho-cart:hover{transform:translateY(-1px);box-shadow:0 10px 22px rgba(180,70,106,.32)}
+.antho .antho-nav .antho-menu a{position:relative;padding:6px 2px;font-weight:400;letter-spacing:.01em}
+.antho .antho-nav .antho-menu a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;border-radius:2px;background:var(--a-accent);transform:scaleX(0);transition:transform .25s}
+.antho .antho-nav .antho-menu a:hover::after,.antho .antho-nav .current-menu-item>a::after{transform:scaleX(1)}
+@media (max-width:767px){
+ .antho .antho-nav .antho-menu{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:none;padding:2px 16px 10px;gap:8px;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent)}
+ .antho .antho-nav .antho-menu::-webkit-scrollbar{display:none}
+ .antho .antho-nav .antho-menu a{white-space:nowrap;display:block;padding:7px 14px;border:1px solid var(--a-line,#E6E0DA);border-radius:999px;font-size:13.5px}
+ .antho .antho-nav .antho-menu a::after{display:none}
+}
+
+/* Hero: full image with soft gradient, frosted card */
+.antho .antho-hero{height:clamp(440px,74vh,680px)}
+.antho .antho-hero>img{animation:p-zoom 18s ease-out both}
+@keyframes p-zoom{from{transform:scale(1.08)}to{transform:scale(1)}}
+.antho .antho-hero::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(255,255,255,.05) 0,rgba(35,55,45,.28) 100%);z-index:0}
+.antho .antho-hero-box{z-index:1;outline:0;border-radius:28px;background:rgba(255,255,255,.80);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding:40px 56px 44px;box-shadow:0 30px 70px rgba(35,55,45,.25);animation:p-up .9s .15s cubic-bezier(.2,.7,.2,1) both}
+.antho .antho-hero-box h1{letter-spacing:-.01em}
+@keyframes p-up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@media (max-width:600px){.antho .antho-hero-box{padding:28px 22px 30px;border-radius:22px}}
+
+/* Trust strip */
+.antho-trust{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:1000px;margin:-44px auto 0;position:relative;z-index:2;padding:0 16px}
+.antho-trust div{display:flex;align-items:center;gap:12px;background:#fff;border-radius:16px;padding:16px 18px;box-shadow:var(--p-sh2);font-size:14.5px;line-height:1.3;color:var(--a-ink,#23372D)}
+.antho-trust b{display:block;font-weight:700}
+.antho-trust span.i{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#FBEFF3;color:var(--a-accent,#B4466A);font-size:20px}
+@media (max-width:767px){.antho-trust{grid-template-columns:1fr;margin-top:-30px;gap:10px}.antho-trust div{padding:12px 14px}}
+
+/* Buttons: pills */
+.antho .antho-btn,.antho ul.products li.product .button,.antho .single_add_to_cart_button,.antho .button.alt{border-radius:999px!important;transition:transform .2s,box-shadow .2s,background .2s,color .2s}
+.antho .antho-btn:hover,.antho ul.products li.product .button:hover{transform:translateY(-1px);box-shadow:0 8px 18px rgba(180,70,106,.22)}
+.antho .single_add_to_cart_button{box-shadow:0 8px 20px rgba(180,70,106,.28)}
+
+/* Feature trio */
+.antho .antho-trio>div{border-radius:24px!important;box-shadow:var(--p-sh)!important;transition:transform .3s,box-shadow .3s}
+.antho .antho-trio>div:hover{transform:translateY(-4px);box-shadow:var(--p-sh2)!important}
+.antho .antho-arch{border:0!important;background:#FBF7F4}
+
+/* Category tiles: photo cards with label overlay */
+.antho .antho-cat{border:0;border-radius:var(--p-r);box-shadow:var(--p-sh);transition:transform .3s,box-shadow .3s}
+.antho .antho-cat:hover{transform:translateY(-4px);box-shadow:var(--p-sh2)}
+.antho .antho-cat::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(25,40,32,.55));pointer-events:none}
+.antho .antho-cat span{z-index:1;left:22px;bottom:18px;transform:none;background:none;border:0;color:#fff;font-size:clamp(20px,2.3vw,28px);padding:0;text-shadow:0 2px 12px rgba(0,0,0,.35)}
+.antho .antho-cat span::after{content:" →";font-family:system-ui,sans-serif;font-size:.7em;opacity:.9}
+
+/* Product cards */
+.antho ul.products li.product{background:#fff;border-radius:var(--p-r);padding:10px 10px 16px!important;box-shadow:var(--p-sh);transition:transform .3s,box-shadow .3s}
+.antho ul.products li.product:hover{transform:translateY(-4px);box-shadow:var(--p-sh2)}
+.antho ul.products li.product img{border-radius:12px;transition:transform .5s}
+.antho ul.products li.product a img{margin-bottom:12px!important}
+.antho ul.products li.product .price{color:var(--a-accent,#B4466A)!important;font-weight:600}
+.antho .as-card,.antho .am-card{border-radius:var(--p-r)!important;border-color:transparent!important;box-shadow:var(--p-sh);transition:transform .3s,box-shadow .3s}
+.antho .as-card:hover,.antho .am-card:hover{transform:translateY(-3px);box-shadow:var(--p-sh2)}
+
+/* Product page */
+.antho .woocommerce-product-gallery{border-radius:22px;overflow:hidden;background:#FBF7F4}
+.antho .storefront-product-pagination{display:none!important}
+.antho .woocommerce-tabs,.antho .related.products{margin-top:48px}
+
+/* Section titles */
+.antho .antho-st h2,.antho .antho-intro h2{position:relative;padding-bottom:16px}
+.antho .antho-st h2::after,.antho .antho-intro h2::after{content:"";position:absolute;left:50%;bottom:0;width:44px;height:2px;border-radius:2px;background:var(--a-accent,#B4466A);transform:translateX(-50%)}
+
+/* Footer + WhatsApp */
+.antho .site-footer{border-top:0!important;background:linear-gradient(180deg,#FBF3F6,#F7ECF1)!important}
+.antho .antho-wa-float,.antho a[class*="wa-float"]{box-shadow:0 10px 26px rgba(31,168,85,.35)!important}
+
+@media (prefers-reduced-motion:reduce){.antho .antho-hero>img,.antho .antho-hero-box{animation:none}}

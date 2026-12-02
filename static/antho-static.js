@@ -403,3 +403,16 @@
     if (c && o && PAY.api) { payReturn(c, o); } else if (c) { cartPage(c); }
   });
 })();
+
+/* Design polish: trust strip under the hero */
+(function () {
+  var hero = document.querySelector('.antho-hero');
+  if (hero && !document.querySelector('.antho-trust')) {
+    var t = document.createElement('section');
+    t.className = 'antho-trust';
+    t.innerHTML = '<div><span class="i">✿</span><span><b>Φρέσκα λουλούδια</b>Διαλεγμένα κάθε μέρα</span></div>'
+      + '<div><span class="i">➜</span><span><b>Παράδοση σε όλη την Κύπρο</b>Ή παραλαβή από το κατάστημα</span></div>'
+      + '<div><span class="i">☎</span><span><b>08:30 – 02:00</b>Κάθε μέρα, κατόπιν τηλεφώνου</span></div>';
+    hero.insertAdjacentElement('afterend', t);
+  }
+})();
