@@ -416,3 +416,12 @@
     hero.insertAdjacentElement('afterend', t);
   }
 })();
+
+/* v5: announcement bar */
+(function () {
+  if (document.querySelector('.v-announce')) { return; }
+  var b = document.createElement('div');
+  b.className = 'v-announce';
+  b.innerHTML = '<span>Παράδοση σε όλη την Κύπρο</span><span>Ανοιχτά κάθε μέρα 08:30 – 02:00</span><span>Παραγγελίες και στο WhatsApp 96 456865</span>';
+  document.body.insertBefore(b, document.body.firstChild);
+})();

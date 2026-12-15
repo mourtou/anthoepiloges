@@ -1,0 +1,126 @@
+/* ===== Ανθοεπιλογές v5: editorial florist look ===== */
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Noto+Serif+Display:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap');
+:root{--v-ink:#1F3329;--v-rose:#B4466A;--v-rose-d:#97365A;--v-cream:#FBF6F1;--v-blush:#F7E9EE;--v-line:#ECE3DC;--v-muted:#6B7470;
+ --a-sans:'Manrope',system-ui,sans-serif;--a-serif:'Noto Serif Display',Georgia,serif}
+body.antho{font-family:var(--a-sans);color:#3A4540;background:#fff;font-size:16px}
+.antho h1,.antho h2,.antho h3,.antho .woocommerce-loop-product__title,.antho .am-name,.antho .product_title{font-family:var(--a-serif)!important;font-weight:400!important;color:var(--v-ink)!important;letter-spacing:-.01em}
+
+/* Announcement bar */
+.v-announce{background:var(--v-ink);color:#F3EDE6;font-size:12.5px;letter-spacing:.06em;text-align:center;padding:9px 16px;overflow:hidden;white-space:nowrap}
+.v-announce span{margin:0 14px;opacity:.95}
+.v-announce span+span::before{content:"✿";margin-right:28px;color:#E7A9BF}
+@media (max-width:700px){.v-announce span:not(:first-child){display:none}}
+
+/* Header */
+.antho .site-header{box-shadow:none!important;border-bottom:1px solid var(--v-line)!important;background:rgba(255,255,255,.95)}
+.antho .antho-hrow{padding-top:10px!important;padding-bottom:6px!important}
+.antho .antho-logo img{height:82px!important;width:auto!important}
+.antho .antho-nav .antho-menu a{font-family:var(--a-sans);font-size:12.5px!important;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--v-ink)!important}
+.antho .antho-cart{background:var(--v-ink)!important;box-shadow:none!important}
+.antho .antho-cart:hover{background:var(--v-rose)!important}
+.antho .antho-hphone{font-weight:600;color:var(--v-ink)!important}
+
+/* Buttons */
+.antho .antho-btn,.antho a.button,.antho button.button,.antho .single_add_to_cart_button{font-family:var(--a-sans)!important;font-weight:700!important;letter-spacing:.12em!important;font-size:12.5px!important;text-transform:uppercase;border-radius:999px!important;padding:14px 26px!important}
+.antho .antho-btn-fill,.antho .single_add_to_cart_button,.antho .v-btn-main{background:var(--v-rose)!important;color:#fff!important;border:1px solid var(--v-rose)!important}
+.antho .antho-btn-fill:hover,.antho .single_add_to_cart_button:hover{background:var(--v-rose-d)!important}
+.v-btn-ghost{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--v-ink);color:var(--v-ink)!important;border-radius:999px;padding:13px 24px;font-weight:700;letter-spacing:.12em;font-size:12.5px;text-transform:uppercase;text-decoration:none!important;transition:background .2s,color .2s}
+.v-btn-ghost:hover{background:var(--v-ink);color:#fff!important}
+
+/* Hero: split, arched photo */
+.antho .antho-hero{display:grid;grid-template-columns:1.05fr 1fr;align-items:center;gap:clamp(24px,5vw,80px);height:auto!important;min-height:0;background:var(--v-cream);padding:clamp(36px,6vw,90px) max(24px,calc((100vw - 1240px)/2));overflow:hidden}
+.antho .antho-hero::before{display:none}
+.antho .antho-hero>img{position:static!important;order:2;width:100%!important;height:clamp(380px,52vw,640px)!important;object-fit:cover;border-radius:999px 999px 28px 28px;box-shadow:0 30px 60px rgba(31,51,41,.14);animation:none!important}
+.antho .antho-hero-box{position:static!important;transform:none!important;order:1;background:none!important;backdrop-filter:none!important;box-shadow:none!important;padding:0!important;text-align:left!important;max-width:560px;animation:p-up .9s cubic-bezier(.2,.7,.2,1) both}
+.antho .antho-hero-box .antho-badge{display:none}
+.v-eyebrow{display:inline-block;font-size:12.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--v-rose);margin-bottom:18px}
+.antho .antho-hero-box h1{font-size:clamp(42px,5.6vw,78px)!important;line-height:1.04!important;margin:0 0 22px!important;font-weight:300!important}
+.antho .antho-hero-box h1 em{font-style:italic;color:var(--v-rose)!important}
+.antho .antho-hero-box p{font-size:18px;line-height:1.6;color:var(--v-muted);margin:0 0 30px!important;max-width:470px}
+.v-hero-btns{display:flex;flex-wrap:wrap;gap:12px}
+.v-hero-stats{display:flex;gap:34px;margin-top:38px;padding-top:26px;border-top:1px solid var(--v-line)}
+.v-hero-stats b{display:block;font-family:var(--a-serif);font-weight:400;font-size:30px;color:var(--v-ink);line-height:1}
+.v-hero-stats span{font-size:13px;color:var(--v-muted)}
+@media (max-width:860px){
+ .antho .antho-hero{grid-template-columns:1fr;padding:28px 20px 40px}
+ .antho .antho-hero>img{order:1;height:340px!important;border-radius:200px 200px 22px 22px}
+ .antho .antho-hero-box{order:2;text-align:center!important;margin:0 auto}
+ .antho .antho-hero-box p{margin-left:auto!important;margin-right:auto!important}
+ .v-hero-btns,.v-hero-stats{justify-content:center}.v-hero-stats{gap:22px}
+}
+
+/* Trust strip: calm row */
+.antho-trust{margin:0 auto!important;max-width:1240px;padding:34px 24px!important;gap:0!important;border-bottom:1px solid var(--v-line)}
+.antho-trust div{box-shadow:none!important;background:none!important;border-radius:0!important;justify-content:center;padding:8px 18px!important}
+.antho-trust div+div{border-left:1px solid var(--v-line)}
+.antho-trust span.i{background:var(--v-blush)!important}
+@media (max-width:767px){.antho-trust div+div{border-left:0;border-top:1px solid var(--v-line)}.antho-trust div{justify-content:flex-start}}
+
+/* Section titles */
+.antho .antho-st,.antho .antho-intro{text-align:center}
+.antho .antho-st h2,.antho .antho-intro h2{font-size:clamp(32px,3.8vw,50px)!important;line-height:1.12;padding-bottom:0!important;margin-bottom:14px!important}
+.antho .antho-st h2::after,.antho .antho-intro h2::after{display:none}
+.antho .antho-st h2::before,.antho .antho-intro h2::before{content:"✿";display:block;font-size:18px;color:var(--v-rose);margin-bottom:12px;font-family:var(--a-sans)}
+.antho .antho-st p,.antho .antho-intro p{color:var(--v-muted);font-size:17px}
+.antho .antho-intro{max-width:780px;margin:0 auto;padding:clamp(60px,8vw,110px) 20px clamp(30px,4vw,50px)!important}
+
+/* Feature trio */
+.antho .antho-band{background:var(--v-cream)!important}
+.antho .antho-band>svg{display:none}
+.antho .antho-trio{padding-top:60px;padding-bottom:70px}
+.antho .antho-trio>div{background:#fff!important;border:0!important}
+.antho .antho-trio h3{font-size:26px!important}
+.antho .antho-lbl{color:var(--v-rose)!important;letter-spacing:.2em!important;font-weight:700}
+
+/* Category tiles: arches */
+.antho .antho-cats{gap:22px!important}
+.antho .antho-cat{border-radius:999px 999px 22px 22px!important;aspect-ratio:3/4;box-shadow:none!important}
+.antho .antho-cat img{height:100%!important;object-fit:cover}
+.antho .antho-cat::after{background:linear-gradient(180deg,transparent 50%,rgba(25,40,32,.62))!important}
+.antho .antho-cat span{left:0!important;right:0;text-align:center;bottom:26px!important;font-family:var(--a-serif)!important}
+@media (min-width:900px){.antho .antho-cats{grid-template-columns:repeat(4,1fr)!important}}
+
+/* Product cards: borderless, editorial */
+.antho .antho-shop{background:#fff!important}
+.antho ul.products li.product{background:none!important;box-shadow:none!important;padding:0!important;align-items:stretch!important;text-align:left!important}
+.antho ul.products li.product:hover{transform:none!important}
+.antho ul.products li.product a img{border-radius:18px!important;aspect-ratio:1;object-fit:cover;margin-bottom:14px!important}
+.antho ul.products li.product:hover a img{transform:scale(1.025)}
+.antho ul.products li.product>a:first-child{display:block;overflow:visible}
+.antho ul.products li.product .woocommerce-loop-product__title{font-size:19px!important;line-height:1.3!important;padding:0!important;margin:0 0 6px!important;text-align:left!important}
+.antho ul.products li.product .price{text-align:left;display:block;font-family:var(--a-sans);font-size:15px!important;color:var(--v-rose)!important;margin-bottom:12px!important}
+.antho ul.products li.product .button{align-self:flex-start;background:none!important;border:0!important;border-bottom:1px solid var(--v-ink)!important;border-radius:0!important;padding:4px 0!important;color:var(--v-ink)!important;box-shadow:none!important;letter-spacing:.14em!important;font-size:11.5px!important}
+.antho ul.products li.product .button::after{content:" →"}
+.antho ul.products li.product .button:hover{color:var(--v-rose)!important;border-color:var(--v-rose)!important;transform:none!important}
+.antho ul.products{gap:40px 26px!important}
+@media (max-width:767px){.antho ul.products{gap:28px 14px!important}.antho ul.products li.product .woocommerce-loop-product__title{font-size:16.5px!important}}
+
+/* Shop page */
+.antho .am-head{background:var(--v-cream);border-radius:28px;padding:clamp(34px,5vw,64px) 24px!important;text-align:center}
+.antho .am-head h1{font-size:clamp(38px,5vw,62px)!important;font-weight:300!important}
+.antho .am-nav a{border-radius:999px!important;font-weight:600;font-size:13px}
+.antho .am-sec h2{font-size:clamp(26px,3vw,36px)!important}
+.antho .am-item{border-radius:18px!important}
+.antho .am-item .am-img img{border-radius:14px}
+
+/* Product page */
+.antho .product_title{font-size:clamp(32px,4vw,48px)!important;font-weight:300!important;line-height:1.1}
+.antho .summary .price{font-family:var(--a-sans)!important;color:var(--v-rose)!important;font-size:22px!important}
+
+/* Footer: deep green */
+.antho .site-footer{background:var(--v-ink)!important;color:#D9E0DB!important;padding-top:70px!important}
+.antho .site-footer::before{content:"Ανθοεπιλογές";display:block;text-align:center;font-family:var(--a-serif);font-size:clamp(34px,4vw,52px);color:#F6EFE8;margin:0 0 46px;font-weight:300}
+.antho .site-footer h4{color:#F6EFE8!important;font-family:var(--a-serif)!important;font-weight:400;font-size:20px;letter-spacing:0}
+.antho .site-footer p,.antho .site-footer a,.antho .site-footer span{color:#D9E0DB!important}
+.antho .site-footer a:hover{color:#fff!important}
+.antho .antho-roundbtn,.antho .antho-soc-foot a{background:rgba(255,255,255,.08)!important;border-color:rgba(255,255,255,.22)!important;color:#fff!important}
+.antho .antho-copy{border-top:1px solid rgba(255,255,255,.14)!important;color:#AFBAB3!important}
+.antho .antho-hero{padding-left:max(64px,calc((100vw - 1240px)/2))!important;padding-right:max(64px,calc((100vw - 1240px)/2))!important}
+@media (max-width:860px){.antho .antho-hero{padding-left:20px!important;padding-right:20px!important}}
+.antho .antho-cat span{white-space:normal!important;padding:0 14px!important;font-size:clamp(18px,1.8vw,24px)!important;line-height:1.2}
+@media (min-width:768px){
+ .antho.single-product div.product .woocommerce-product-gallery{width:50%!important;margin-right:5%!important}
+ .antho.single-product div.product .summary{width:45%!important}
+}
+.antho.single-product div.product{padding-top:24px}
+@media (max-width:600px){.v-hero-stats b{font-size:22px}.v-hero-stats{gap:16px}}
