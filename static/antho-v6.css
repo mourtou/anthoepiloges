@@ -228,3 +228,14 @@ body.antho{overflow-x:clip!important}            /* 'hidden' broke the pinned he
 }
 .v-close:focus,.v-menubtn:focus{outline:none}
 .v-close:focus-visible,.v-menubtn:focus-visible{outline:2px solid var(--d-gold);outline-offset:2px}
+/* iPhone: cover the strip above the pinned header (status bar area) */
+.antho .site-header::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:120px;background:inherit;background-color:#0E1512;pointer-events:none}
+@media (max-width:767px){.antho .site-header{background:#0E1512!important}.antho.v-scrolled .site-header{background:#0A0F0D!important}}
+/* hero numbers on phones */
+@media (max-width:600px){
+ .v-hero-stats{display:grid!important;grid-template-columns:repeat(3,1fr);gap:8px!important;text-align:center}
+ .v-hero-stats b{font-size:24px!important;white-space:nowrap}
+ .v-hero-stats span{display:block;font-size:12px!important;line-height:1.3!important;margin-top:6px}
+}
+.antho-trust span.i svg{width:18px;height:18px}
+@media (max-width:600px){.v-hero-stats b{font-size:20px!important;letter-spacing:-.02em}}

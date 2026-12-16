@@ -410,9 +410,9 @@
   if (hero && !document.querySelector('.antho-trust')) {
     var t = document.createElement('section');
     t.className = 'antho-trust';
-    t.innerHTML = '<div><span class="i">✿</span><span><b>Φρέσκα λουλούδια</b>Διαλεγμένα κάθε μέρα</span></div>'
-      + '<div><span class="i">➜</span><span><b>Παράδοση σε όλη την Κύπρο</b>Ή παραλαβή από το κατάστημα</span></div>'
-      + '<div><span class="i">☎</span><span><b>08:30 – 02:00</b>Κάθε μέρα, κατόπιν τηλεφώνου</span></div>';
+    t.innerHTML = '<div><span class="i"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5c1.7 0 3 1.5 3 3.3 0 .6-.2 1.2-.4 1.7.5-.3 1.1-.4 1.7-.4 1.8 0 3.2 1.4 3.2 3.1 0 1.2-.6 2.2-1.6 2.7 1 .5 1.6 1.6 1.6 2.8 0 1.7-1.4 3.1-3.2 3.1-.6 0-1.2-.2-1.7-.5.3.5.4 1.1.4 1.7 0 1.8-1.3 3.3-3 3.3s-3-1.5-3-3.3c0-.6.1-1.2.4-1.7-.5.3-1.1.5-1.7.5C4.7 18.8 3.3 17.4 3.3 15.7c0-1.2.6-2.3 1.6-2.8-1-.5-1.6-1.5-1.6-2.7 0-1.7 1.4-3.1 3.2-3.1.6 0 1.2.1 1.7.4-.3-.5-.4-1.1-.4-1.7 0-1.8 1.3-3.3 3-3.3zm0 7.3a2.4 2.4 0 1 0 0 4.8 2.4 2.4 0 0 0 0-4.8z"/></svg></span><span><b>Φρέσκα λουλούδια</b>Διαλεγμένα κάθε μέρα</span></div>'
+      + '<div><span class="i"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 5h11v9h1.5V8H19l2.5 3.5V16H20a2.5 2.5 0 0 1-5 0H9.5a2.5 2.5 0 0 1-5 0H3V5zm4 9.8a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zm10.5 0a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zM16 9.5V12h3.6L18 9.5h-2z"/></svg></span><span><b>Παράδοση σε όλη την Κύπρο</b>Ή παραλαβή από το κατάστημα</span></div>'
+      + '<div><span class="i"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20zm0 2a8 8 0 1 0 0 16 8 8 0 0 0 0-16zm-1 3h2v5.2l3.6 2.1-1 1.7L11 13.4V7z"/></svg></span><span><b>08:30 – 02:00</b>Κάθε μέρα, κατόπιν τηλεφώνου</span></div>';
     hero.insertAdjacentElement('afterend', t);
   }
 })();
