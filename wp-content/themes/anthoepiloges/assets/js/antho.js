@@ -13,7 +13,7 @@
       track.style.transform = 'translateX(-' + (i * 100) + '%)';
       dots.forEach(function (d, j) { d.setAttribute('aria-selected', j === i ? 'true' : 'false'); });
     };
-    var auto = function () { clearInterval(timer); if (!reduce) { timer = setInterval(function () { go(i + 1); }, 6000); } };
+    var auto = function () { clearInterval(timer); if (!reduce) { timer = setInterval(function () { go(i + 1); }, 3500); } };
     dots.forEach(function (d) { d.addEventListener('click', function () { go(+d.dataset.i); auto(); }); });
     var slider = document.querySelector('.antho-slider'), sx = null;
     slider.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; }, { passive: true });

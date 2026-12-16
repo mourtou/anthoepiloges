@@ -461,3 +461,27 @@
   d.querySelector('.v-close').addEventListener('click', function () { open(false); btn.focus(); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && b.classList.contains('v-open')) { open(false); btn.focus(); } });
 })();
+
+/* Motion only: scroll-in for content below the fold, phone-menu stagger, correct "current page" in the menu */
+(function () {
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  Array.prototype.forEach.call(document.querySelectorAll('.v-drawer nav a'), function (a, i) {
+    a.style.setProperty('--i', i);
+    var u = new URL(a.getAttribute('href'), location.href);
+    if (u.hash) { a.removeAttribute('aria-current'); }
+  });
+  if (reduce || !('IntersectionObserver' in window)) { return; }
+  var sel = '.antho-intro > *, .antho-trust > div, .antho-trio > div, .antho-st, .antho-cat, ul.products li.product, .antho-story > *, .antho-rev > *, .antho-fcols > div, .am-item, .entry-content > *';
+  var vh = window.innerHeight;
+  var els = Array.prototype.filter.call(document.querySelectorAll(sel), function (el) { return el.getBoundingClientRect().top > vh * 0.9; });
+  if (!els.length) { return; }
+  document.documentElement.classList.add('m-js');
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('m-in'); io.unobserve(e.target); } });
+  }, { rootMargin: '0px 0px -6% 0px' });
+  els.forEach(function (el) {
+    var idx = el.parentNode ? Array.prototype.indexOf.call(el.parentNode.children, el) : 0;
+    el.style.setProperty('--d', (idx % 4) * 90 + 'ms');
+    el.classList.add('m-rv'); io.observe(el);
+  });
+})();
