@@ -443,8 +443,7 @@
   var logo = hdr.querySelector('.antho-logo img'), phone = hdr.querySelector('.antho-hphone'), soc = hdr.querySelector('.antho-soc');
   var here = location.pathname.replace(/index\.html$/, '');
   var links = Array.prototype.map.call(nav.querySelectorAll('a'), function (a) {
-    var u = new URL(a.href, location.href);
-    var cur = (u.pathname === here && !u.hash) ? ' aria-current="page"' : '';
+    var cur = new URL(a.href, location.href).pathname === here ? ' aria-current="page"' : '';
     return '<a href="' + a.getAttribute('href') + '"' + cur + '>' + a.textContent.trim() + '</a>';
   }).join('');
   var scrim = document.createElement('div'); scrim.className = 'v-scrim';
@@ -461,85 +460,4 @@
   scrim.addEventListener('click', function () { open(false); });
   d.querySelector('.v-close').addEventListener('click', function () { open(false); btn.focus(); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && b.classList.contains('v-open')) { open(false); btn.focus(); } });
-})();
-
-/* v7: motion: rotating showcase, image zoom/fades, scroll reveals, drawer stagger */
-(function () {
-  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var root = document.documentElement;
-  var each = function (sel, fn) { Array.prototype.forEach.call(document.querySelectorAll(sel), fn); };
-
-  // 1. Hero showcase: crossfading best sellers (Christmas piece only in season)
-  var show = document.querySelector('.v-show');
-  if (show) {
-    var now = new Date(), mo = now.getMonth(), da = now.getDate();
-    var xmas = mo === 10 || mo === 11 || (mo === 0 && da <= 6);
-    var all = Array.prototype.slice.call(show.querySelectorAll('.v-slide'));
-    var allBars = Array.prototype.slice.call(show.querySelectorAll('.v-bars button'));
-    all.forEach(function (s, k) { if (s.getAttribute('data-season') === 'xmas' && !xmas) { s.parentNode.removeChild(s); allBars[k].parentNode.removeChild(allBars[k]); } });
-    var slides = Array.prototype.slice.call(show.querySelectorAll('.v-slide'));
-    var bars = Array.prototype.slice.call(show.querySelectorAll('.v-bars button'));
-    var cur = 0, timer = null, DUR = 4800;
-    show.style.setProperty('--dur', DUR + 'ms');
-    var go = function (n) {
-      cur = (n + slides.length) % slides.length;
-      slides.forEach(function (s, k) { var on = k === cur; s.classList.toggle('is-on', on); s.setAttribute('aria-hidden', on ? 'false' : 'true'); s.tabIndex = on ? 0 : -1; });
-      bars.forEach(function (b, k) {
-        b.classList.toggle('is-done', k < cur); b.setAttribute('aria-selected', k === cur ? 'true' : 'false');
-        b.classList.remove('is-on'); if (k === cur) { void b.offsetWidth; b.classList.add('is-on'); }
-      });
-      var nx = slides[(cur + 1) % slides.length].querySelector('img');
-      if (nx && nx.getAttribute('loading') === 'lazy') { nx.setAttribute('loading', 'eager'); }
-    };
-    var play = function () { clearInterval(timer); if (!reduce && slides.length > 1) { timer = setInterval(function () { go(cur + 1); }, DUR); } };
-    bars.forEach(function (b, k) { b.addEventListener('click', function () { go(k); play(); }); });
-    show.addEventListener('mouseenter', function () { clearInterval(timer); show.classList.add('paused'); });
-    show.addEventListener('mouseleave', function () { show.classList.remove('paused'); go(cur); play(); });
-    var sx = null;
-    show.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; }, { passive: true });
-    show.addEventListener('touchend', function (e) {
-      if (sx === null) { return; }
-      var dx = e.changedTouches[0].clientX - sx;
-      if (Math.abs(dx) > 40) { go(cur + (dx < 0 ? 1 : -1)); play(); }
-      sx = null;
-    });
-    document.addEventListener('visibilitychange', function () { if (document.hidden) { clearInterval(timer); } else { go(cur); play(); } });
-    go(0); play();
-  }
-
-  // 2. Product photos: zoom inside a frame on hover
-  each('ul.products li.product > a:first-child img', function (img) {
-    if (img.parentNode.classList.contains('v-zoom')) { return; }
-    var w = document.createElement('span'); w.className = 'v-zoom';
-    img.parentNode.insertBefore(w, img); w.appendChild(img);
-  });
-
-  // 3. Lazy photos fade in instead of popping in
-  each('img[loading="lazy"]', function (img) {
-    if (img.complete && img.naturalWidth) { return; }
-    img.classList.add('v-fade');
-    var done = function () { img.classList.add('v-loaded'); };
-    img.addEventListener('load', done, { once: true }); img.addEventListener('error', done, { once: true });
-  });
-
-  // 4. Content glides in as it scrolls into view (only what is below the fold now)
-  if (!reduce && 'IntersectionObserver' in window) {
-    var sel = '.antho-intro > *, .antho-trust > div, .antho-trio > div, .antho-st, .antho-cat, ul.products li.product, .antho-story > *, .antho-rev > *, .antho-fcols > div, .am-sec > h2, .am-item, .entry-content > *';
-    var vh = window.innerHeight;
-    var els = Array.prototype.filter.call(document.querySelectorAll(sel), function (el) { return el.getBoundingClientRect().top > vh * 0.9; });
-    if (els.length) {
-      root.classList.add('v-js');
-      var io = new IntersectionObserver(function (es) {
-        es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('v-in'); io.unobserve(e.target); } });
-      }, { rootMargin: '0px 0px -6% 0px' });
-      els.forEach(function (el) {
-        var idx = el.parentNode ? Array.prototype.indexOf.call(el.parentNode.children, el) : 0;
-        el.style.setProperty('--d', (idx % 4) * 90 + 'ms');
-        el.classList.add('v-rv'); io.observe(el);
-      });
-    }
-  }
-
-  // 5. Phone menu links slide in one after another
-  each('.v-drawer nav a', function (a, i) { a.style.setProperty('--i', i); });
 })();
