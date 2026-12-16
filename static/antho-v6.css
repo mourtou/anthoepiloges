@@ -157,3 +157,26 @@ body.antho{color:var(--d-text)!important}
 .antho .as-total,.antho .as-total *{color:var(--d-head)!important}
 .antho input[type=checkbox],.antho input[type=radio]{accent-color:var(--d-gold)}
 .antho .as-pills,.antho [class$="-pills"],.antho [class*="as-pills "]{background:transparent!important;border:0!important;box-shadow:none!important}
+
+/* ===== v6.1: dark photo frames, Didot headings, gold ornaments ===== */
+@import url('https://fonts.googleapis.com/css2?family=GFS+Didot&display=swap');
+.antho h1,.antho h2,.antho .product_title,.antho .am-head h1,.antho .site-footer::before{font-family:'GFS Didot','Noto Serif Display',Georgia,serif!important;font-weight:400!important;letter-spacing:.005em}
+.antho ul.products li.product a img,.antho .am-item .am-img,.antho .woocommerce-product-gallery,.antho .antho-arch,.antho .as-line img{background:#16211B!important}
+.antho ul.products li.product a img{border:1px solid var(--d-line)!important;transition:border-color .3s,transform .5s,box-shadow .5s}
+.antho ul.products li.product:hover a img{border-color:var(--d-gold)!important;box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.antho .woocommerce-product-gallery{border-radius:22px}
+/* ornament above section titles */
+.antho .antho-st h2::before,.antho .antho-intro h2::before{content:""!important;display:block;width:120px;height:14px;margin:0 auto 18px;background:
+ linear-gradient(var(--d-gold),var(--d-gold)) left center/46px 1px no-repeat,
+ linear-gradient(var(--d-gold),var(--d-gold)) right center/46px 1px no-repeat,
+ radial-gradient(circle,var(--d-gold) 0 3px,transparent 3.5px) center/14px 14px no-repeat}
+.v-eyebrow::before{content:"";display:inline-block;width:34px;height:1px;background:var(--d-gold);vertical-align:middle;margin-right:12px}
+/* reviews */
+.antho .antho-rev h2{color:var(--d-head)!important}.antho .antho-slide{position:relative;background:var(--d-bg2);border:1px solid var(--d-line);border-radius:22px;padding:34px 30px!important}.antho .antho-slide blockquote{font-family:'GFS Didot',serif;font-size:21px!important;line-height:1.55;color:var(--d-text)!important}.antho .antho-who{color:var(--d-gold-l)!important;letter-spacing:.14em;text-transform:uppercase;font-size:12.5px}.antho .antho-s,.antho .antho-stars{color:var(--d-gold)!important}.antho .antho-gscore b,.antho .antho-gscore span{color:var(--d-text)!important}
+.antho .antho-slide::before{content:"“";display:block;font-family:'GFS Didot',serif;font-size:90px;line-height:.6;color:var(--d-gold);opacity:.8;margin-bottom:10px;text-align:center}
+/* subtle grain on the page */
+body.antho::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:9999;opacity:.035;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+/* hero glow */
+.antho .antho-hero{position:relative}
+.antho .antho-hero::after{content:"";position:absolute;width:520px;height:520px;right:8%;top:10%;background:radial-gradient(circle,rgba(201,168,107,.16),transparent 65%);pointer-events:none;z-index:0}
+.antho .antho-hero>*{position:relative;z-index:1}
