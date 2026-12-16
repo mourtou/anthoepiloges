@@ -425,3 +425,39 @@
   b.innerHTML = '<span>Παράδοση σε όλη την Κύπρο</span><span>Ανοιχτά κάθε μέρα 08:30 – 02:00</span><span>Παραγγελίες και στο WhatsApp 96 456865</span>';
   document.body.insertBefore(b, document.body.firstChild);
 })();
+
+/* v6.2: header shrinks on scroll; phone menu drawer */
+(function () {
+  var b = document.body, hdr = document.querySelector('.site-header');
+  if (!hdr) { return; }
+  var on = false;
+  function sc() { var s = window.scrollY > 30; if (s !== on) { on = s; b.classList.toggle('v-scrolled', s); } }
+  window.addEventListener('scroll', sc, { passive: true }); sc();
+  var row = hdr.querySelector('.antho-hrow'), nav = hdr.querySelector('.antho-menu');
+  if (!row || !nav || document.querySelector('.v-drawer')) { return; }
+  var btn = document.createElement('button');
+  btn.className = 'v-menubtn'; btn.type = 'button';
+  btn.setAttribute('aria-label', 'Μενού'); btn.setAttribute('aria-expanded', 'false');
+  btn.innerHTML = '<span></span>';
+  row.insertBefore(btn, row.firstChild);
+  var logo = hdr.querySelector('.antho-logo img'), phone = hdr.querySelector('.antho-hphone'), soc = hdr.querySelector('.antho-soc');
+  var here = location.pathname.replace(/index\.html$/, '');
+  var links = Array.prototype.map.call(nav.querySelectorAll('a'), function (a) {
+    var cur = new URL(a.href, location.href).pathname === here ? ' aria-current="page"' : '';
+    return '<a href="' + a.getAttribute('href') + '"' + cur + '>' + a.textContent.trim() + '</a>';
+  }).join('');
+  var scrim = document.createElement('div'); scrim.className = 'v-scrim';
+  var d = document.createElement('aside'); d.className = 'v-drawer';
+  d.setAttribute('aria-label', 'Μενού'); d.setAttribute('aria-hidden', 'true');
+  d.innerHTML = '<div class="v-dtop">' + (logo ? '<img src="' + logo.getAttribute('src') + '" alt="Ανθοεπιλογές">' : '') + '<button class="v-close" type="button" aria-label="Κλείσιμο">×</button></div>'
+    + '<nav>' + links + '</nav>'
+    + '<div class="v-dinfo"><b>08:30 – 02:00</b> κάθε μέρα, κατόπιν τηλεφώνου<br>Αγίου Μηνά 15, Γέρι, Λευκωσία'
+    + '<div class="v-dbtns"><a class="v-call" href="' + (phone ? phone.getAttribute('href') : 'tel:+35796456865') + '">Κλήση</a><a class="v-wa" href="https://wa.me/35796456865" target="_blank" rel="noopener">WhatsApp</a></div>'
+    + (soc ? '<div class="v-dsoc">' + soc.innerHTML + '</div>' : '') + '</div>';
+  b.appendChild(scrim); b.appendChild(d);
+  function open(x) { b.classList.toggle('v-open', x); btn.setAttribute('aria-expanded', x); d.setAttribute('aria-hidden', !x); if (x) { d.querySelector('.v-close').focus(); } }
+  btn.addEventListener('click', function () { open(true); });
+  scrim.addEventListener('click', function () { open(false); });
+  d.querySelector('.v-close').addEventListener('click', function () { open(false); btn.focus(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && b.classList.contains('v-open')) { open(false); btn.focus(); } });
+})();
