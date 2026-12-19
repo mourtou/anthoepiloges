@@ -417,16 +417,7 @@
   }
 })();
 
-/* v5: announcement bar */
-(function () {
-  if (document.querySelector('.v-announce')) { return; }
-  var b = document.createElement('div');
-  b.className = 'v-announce';
-  b.innerHTML = '<span>Παράδοση σε όλη την Κύπρο</span><span>Ανοιχτά κάθε μέρα 08:30 – 02:00</span><span>Παραγγελίες και στο WhatsApp 96 456865</span>';
-  document.body.insertBefore(b, document.body.firstChild);
-})();
-
-/* v6.2: header shrinks on scroll; phone menu drawer */
+/* Header: pinned on top, shrinks on scroll; phone menu drawer */
 (function () {
   var b = document.body, hdr = document.querySelector('.site-header');
   if (!hdr) { return; }
